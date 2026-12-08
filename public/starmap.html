@@ -398,6 +398,9 @@ function createPolarGalaxy(){
 		innerRing.colors = color; 
 		innerSystem = new THREE.ParticleSystem(innerRing, starMaterial);
 		innerSystem.sortParticles = true;
+		// tilt (rotation.z) is applied after the spin (rotation.y), so the inner disc
+		// spins around its own axis instead of tumbling around the world Y axis
+		innerSystem.eulerOrder = 'ZYX';
 		scene.add(innerSystem);
 
 		
@@ -422,6 +425,7 @@ function createPolarGalaxy(){
 		innerClouds.colors = color;
 		cloudSystem = new THREE.ParticleSystem(innerClouds, cloudMaterial);
 		cloudSystem.sortParticles = true;
+		cloudSystem.eulerOrder = 'ZYX'; // same tilt + spin as innerSystem
 		scene.add(cloudSystem);
 
 
